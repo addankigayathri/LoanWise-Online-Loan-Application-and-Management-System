@@ -1,0 +1,56 @@
+{% extends 'loans/base.html' %}
+
+{% block content %}
+
+<section class="calculator">
+
+    <h1>Loan Eligibility Checker</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Monthly Income (₹)</label>
+
+        <input
+            type="number"
+            name="income"
+            min="1"
+            required
+        >
+
+        <label>Existing Monthly EMI (₹)</label>
+
+        <input
+            type="number"
+            name="existing_emi"
+            min="0"
+            required
+        >
+
+        <label>Proposed Monthly EMI (₹)</label>
+
+        <input
+            type="number"
+            name="new_emi"
+            min="0"
+            required
+        >
+
+        <button type="submit">Check Eligibility</button>
+
+    </form>
+
+    {% if result %}
+
+        <div class="result">
+
+            <h3>{{ result }}</h3>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

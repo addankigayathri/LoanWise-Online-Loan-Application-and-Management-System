@@ -1,0 +1,39 @@
+
+{% extends 'loans/base.html' %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">👤</div>
+
+        <h1>Create Your Account</h1>
+
+        <p class="auth-subtitle">
+            Join LoanWise and explore smarter loan solutions.
+        </p>
+
+        <form method="POST" class="auth-form">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="auth-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'loans/base.html' %}
+
+{% block content %}
+
+<section class="calculator">
+
+    <h1>Apply for a Loan</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Submit Application</button>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'loans/base.html' %}
+
+{% block content %}
+
+<section class="applications">
+
+    <h1>Loan Applications</h1>
+
+    {% for application in applications %}
+
+        <div class="card">
+
+            <h3>{{ application.name }}</h3>
+
+            <p>Email: {{ application.email }}</p>
+
+            <p>Phone: {{ application.phone }}</p>
+
+            <p>Loan Type: {{ application.loan_type }}</p>
+
+            <p>Loan Amount: ₹{{ application.loan_amount }}</p>
+
+            <p>Annual Income: ₹{{ application.annual_income }}</p>
+
+            <p>Tenure: {{ application.loan_tenure }} years</p>
+
+            <p>Applied On: {{ application.created_at }}</p>
+
+        </div>
+
+    {% empty %}
+
+        <p>No applications have been submitted yet.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

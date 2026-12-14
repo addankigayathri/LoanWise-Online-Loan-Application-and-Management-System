@@ -1,0 +1,68 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LoanWise | Smart Loan Solutions</title>
+
+    <link rel="stylesheet" href="{% static 'loans/style.css' %}">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <h2 class="logo">LoanWise</h2>
+
+        <nav class="navbar">
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'emi' %}">EMI Calculator</a>
+            <a href="{% url 'eligibility' %}">Eligibility</a>
+            <a href="{% url 'apply' %}">Apply Loan</a>
+            <a href="{% url 'applications' %}">Applications</a>
+            <a href="{% url 'admin:index' %}">Admin</a>
+
+            {% if user.is_authenticated %}
+               <form method="POST" action="{% url 'logout' %}" class="logout-form">
+
+                   {% csrf_token %}
+                   <button type="submit" class="logout-btn">Logout</button>
+                   
+               </form>
+            {% else %}
+
+                <a href="{% url 'register' %}">Register</a>
+                <a href="{% url 'login' %}">Login</a>
+
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+    {% if user.is_authenticated %}
+        <section class="welcome-section">
+            <h1>Welcome, {{ user.username }}!</h1>
+            <p>Welcome to your LoanWise account.</p>
+        </section>
+    {% endif %}
+
+    <main>
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        <p>© 2026 LoanWise. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

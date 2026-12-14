@@ -1,0 +1,62 @@
+{% extends 'loans/base.html' %}
+
+{% block content %}
+
+<section class="calculator">
+
+    <h1>Loan EMI Calculator</h1>
+
+    <p>Calculate your monthly loan repayment.</p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Loan Amount (₹)</label>
+
+        <input
+            type="number"
+            name="amount"
+            min="1"
+            step="0.01"
+            required
+        >
+
+        <label>Annual Interest Rate (%)</label>
+
+        <input
+            type="number"
+            name="rate"
+            min="0"
+            step="0.01"
+            required
+        >
+
+        <label>Loan Tenure (Years)</label>
+
+        <input
+            type="number"
+            name="years"
+            min="1"
+            required
+        >
+
+        <button type="submit">Calculate EMI</button>
+
+    </form>
+
+    {% if emi != None %}
+
+        <div class="result">
+
+            <h2>Your Monthly EMI</h2>
+
+            <h1>₹{{ emi|floatformat:2 }}</h1>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

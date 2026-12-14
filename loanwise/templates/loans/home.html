@@ -1,0 +1,65 @@
+{% extends 'loans/base.html' %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div>
+
+        <h1>Make Smarter Loan Decisions with LoanWise</h1>
+
+        <p>
+            Calculate your monthly EMI, explore loan affordability
+            and manage your loan applications in one place.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'emi' %}" class="btn">Calculate EMI</a>
+            <a href="{% url 'apply' %}" class="btn secondary">Apply Now</a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h2>Our Services</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>EMI Calculator</h3>
+
+            <p>Calculate your monthly loan payments.</p>
+
+            <a href="{% url 'emi' %}">Calculate Now</a>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Loan Eligibility</h3>
+
+            <p>Check basic loan affordability.</p>
+
+            <a href="{% url 'eligibility' %}">Check Now</a>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Loan Application</h3>
+
+            <p>Submit your loan application online.</p>
+
+            <a href="{% url 'apply' %}">Apply Now</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
