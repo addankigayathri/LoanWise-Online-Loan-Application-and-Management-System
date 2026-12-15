@@ -25,7 +25,7 @@ SECRET_KEY = "django-insecure-zl#np=%=ft&64_tcjml**l2o!%t8x_ns_yki1zg#!%o-x#aga!
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['loanwise-i070.onrender.com', 'localhost', '127.0.0.1']
 
 
 # Application definition
